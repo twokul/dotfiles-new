@@ -5,7 +5,12 @@ all: sync
 #   they report false for a *broken* link and `ln` then aborts the whole run.
 #   -L tests the link itself, so the pair covers files, directories, and live
 #   or dangling symlinks alike.
-LINK = [ -e $(1) ] || [ -L $(1) ] || ln -s $(PWD)/$(2) $(1)
+#   If the target is already there but is not our link (e.g. a real file),
+#   leave it alone but say so, rather than skipping silently.
+LINK = if [ -e $(1) ] || [ -L $(1) ]; then \
+	  [ "$$(readlink $(1))" = "$(PWD)/$(2)" ] || \
+	  echo "warning: $(1) exists and is not a link to $(PWD)/$(2); skipped (move it aside and re-run make)" >&2; \
+	else ln -s $(PWD)/$(2) $(1); fi
 
 sync:
 	# Only ~/.config/ghostty is needed: it is the one directory a link below

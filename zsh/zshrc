@@ -78,5 +78,9 @@ export PATH="$VOLTA_HOME/bin:$PATH"
 # Ensure that Homebrew-installed PostgreSQL binaries are available on the PATH
 export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
 
+# mise (Ruby and other runtimes). Activate after the PATH edits above so its
+# shims take precedence.
+command -v mise >/dev/null && eval "$(mise activate zsh)"
+
 # Machine-local secrets (API keys, tokens). Untracked, outside any repo.
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

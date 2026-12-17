@@ -78,6 +78,10 @@ export PATH="$VOLTA_HOME/bin:$PATH"
 # Ensure that Homebrew-installed PostgreSQL binaries are available on the PATH
 export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
 
+# User-local binaries (e.g. the t3 CLI from `t3 self install`, which can't
+# append to this file itself because ~/.zshrc is a symlink).
+export PATH="$HOME/.local/bin:$PATH"
+
 # mise (Ruby and other runtimes). Activate after the PATH edits above so its
 # shims take precedence.
 command -v mise >/dev/null && eval "$(mise activate zsh)"
